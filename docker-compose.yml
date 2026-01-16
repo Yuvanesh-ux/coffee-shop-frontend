@@ -1,0 +1,12 @@
+services:
+  frontend:
+    build: .
+    container_name: coffee-shop-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:4000
+    command: npm run dev -- --host
